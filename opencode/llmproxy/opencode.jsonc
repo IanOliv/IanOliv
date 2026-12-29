@@ -1,0 +1,28 @@
+{
+  // Config do OpenCode (formato V2) para usar um LLM proxy compatível com a API da OpenAI.
+  // Nada aqui é segredo: URL e modelos são placeholders. O token vem do plugin llmproxy-auth.
+  "$schema": "https://opencode.ai/config.json",
+
+  "providers": {
+    "llmproxy": {
+      "name": "LLM Proxy",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        // Troque pela URL do seu proxy. Precisa terminar em /v1.
+        "baseURL": "{env:LLMPROXY_BASE_URL}",
+        // Placeholder: quem manda o token de verdade é o plugin (header Authorization).
+        "apiKey": "placeholder"
+      },
+      // Liste aqui os modelos que o proxy expõe (o id é o nome que o proxy espera).
+      "models": {
+        "modelo-1": { "name": "Modelo 1 (troque)" },
+        "modelo-2": { "name": "Modelo 2 (troque)" }
+      }
+    }
+  },
+
+  // O plugin em .opencode/plugins/llmproxy-auth é carregado sozinho (auto-discovery),
+  // então não precisa listar em "plugins". Listar aqui faria ele carregar duas vezes.
+
+  "model": "llmproxy/modelo-1"
+}
